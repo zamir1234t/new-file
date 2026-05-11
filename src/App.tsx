@@ -1,20 +1,24 @@
-import { useEffect, useRef, useState, useCallback } from 'react';
+import { useEffect, useRef, useState, useCallback, } from 'react';
 import './App.css';
 import { CircleQuestionMark, Play, CirclePause,Globe, CircleUser  } from 'lucide-react';
-import {  Link, Outlet, } from 'react-router-dom';
+import {  Link, Outlet, useLocation } from 'react-router-dom';
 import Corusel from './corusel/corusel';
+import Offers from './Offers/Offers';
+import Full from './full-driving/full';
 
-window.scrollTo(0, 0);
 
 function App() {
 
   const slidesRef = useRef<HTMLDivElement | null>(null);
-  const slideCount = 3;
+  const slideCount = 2;
   const [idx, setIdx] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
   const [autoPlay, setAutoPlay] = useState(true);
+  const location = useLocation();
 
-
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [location.pathname])
 
   const nextSlide = useCallback(() => {
     setIdx((prev) => (prev + 1) % slideCount);
@@ -107,7 +111,7 @@ function App() {
 
         <div className="slides-container">
           <div className="slides-inner" ref={slidesRef}>
-            <div className="slide">
+            {/* <div className="slide">
               <video
                 src="https://digitalassets.tesla.com/tesla-contents/video/upload/f_auto,q_auto:best/Homepage-Promo-Carousel-FSD-Supervised-Desktop.mp4"
                 muted
@@ -115,19 +119,19 @@ function App() {
                 loop
                 autoPlay
               />
-              <h1>Full Self-Driving (Supervised)</h1>
+              <h1>Full Self-Driving </h1>
               <h6> <Link to="/">Available for $99/mo1</Link></h6>
               <div className="buttons-flex d-flex gap-2">
                 <button>Demo FSD (Supervised)</button>
                 <button>Learn More</button>
               </div>
-            </div>
+            </div> */}
             <div className="slide">
               <img
                 src="https://digitalassets.tesla.com/tesla-contents/image/upload/f_auto,q_auto/Homepage-Promo-Model-3-Desktop-US-CA-MX.jpg"
                 alt="Model 3"
               />
-              <h1>Oredr Now</h1>
+              <h1>Model X</h1>
               <h6> <Link to="/"> 0.99% APR Available</Link> </h6>
               <div className="buttons-flex d-flex gap-2">
                 <button>Order now</button>
@@ -139,7 +143,7 @@ function App() {
                 src="https://digitalassets.tesla.com/tesla-contents/image/upload/f_auto,q_auto/Homepage-Promo-Meet-Model-Y-Desktop.jpg"
                 alt="Model Y"
               />
-              <h1>Order Now</h1>
+              <h1>Model Y</h1>
               <h6> <Link to="/">  0% APR Available</Link> </h6>
               <div className="buttons-flex d-flex gap-2">
                 <button>Order now</button>
@@ -162,7 +166,7 @@ function App() {
         <button className="next" onClick={nextSlide}>›</button>
 
         <div className="dots">
-          {[0, 1, 2].map(i => (
+          {[0, 1].map(i => (
             <button
               key={i}
               className={`dot ${i === idx ? 'active' : ''}`}
@@ -171,7 +175,9 @@ function App() {
           ))}
         </div>
       </div>
+       <Full />
      <Corusel />
+     <Offers />
       <Outlet />
     </div>
   );

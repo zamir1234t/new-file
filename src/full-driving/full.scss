@@ -1,0 +1,29 @@
+.offeres-all-container-3 {
+    padding: 0 6.5rem;
+  .Offers-3 {
+    display: flex;
+    width: 600rem !important;
+    height: auto;
+    background: rgba(197, 189, 189, 0.25);
+    border-radius: 10px;
+    font-family:
+      "Trebuchet MS", "Lucida Sans Unicode", "Lucida Grande", "Lucida Sans",
+      Arial, sans-serif;
+
+    .offer-box-3 video {
+      width: 600px;
+      height: 100%;
+      border-radius: 10px;
+    }
+
+    .text-box-3 {
+      margin: 30px 30px;
+      h1 {
+        background: radial-gradient(circle, #0011ff 0%, black 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+    }
+  }
+}

@@ -191,6 +191,10 @@ body{
   text-underline-offset: 7px;
 }
 
+.slide a::selection{
+  background: rgba(0, 166, 255, 0.424)
+}
+
 .slide  a:hover{
   text-decoration: 2px underline;
 }

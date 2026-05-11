@@ -13,9 +13,9 @@ export interface SlideData {
 export const slides: SlideData[] = [
   { id: 1, content: "Картина 1", className: "slide-1", imageUrl: "https://digitalassets.tesla.com/tesla-contents/image/upload/f_auto,q_auto/Homepage-Card-Model-3-Desktop-US_PR_MX.jpg", h5first: "Sport Sedan",  h1first: 'Model 3', linkto: 'Lease From $299/mo', button1: 'Order Now', button2: 'Learn More' },
   { id: 2, content: "Картина 2", className: "slide-2", imageUrl: "https://digitalassets.tesla.com/tesla-contents/image/upload/f_auto,q_auto/Homepage-Vehicle-Card-Model-Y-Desktop-US-Snow.jpg", h5first: "Midsize SUV",  h1first: 'Model Y', linkto: 'Lease From $459/mo', button1: 'Order Now', button2: 'Learn More' },
-  { id: 3, content: "Картина 3", className: "slide-3", imageUrl: "https://digitalassets.tesla.com/tesla-contents/image/upload/f_auto,q_auto/Homepage-Card-Cybertruck-Desktop-US_PR_MX.jpg" },
-  { id: 4, content: "Картина 4", className: "slide-4", imageUrl: "https://digitalassets.tesla.com/tesla-contents/image/upload/f_auto,q_auto/Homepage-Card-Model-S-Desktop-US-v3.jpg" },
-  { id: 5, content: "Картина 5", className: "slide-5", imageUrl: "https://digitalassets.tesla.com/tesla-contents/image/upload/f_auto,q_auto/Homepage-Card-Model-X-Desktop-US_PR_MX.jpg" },
+  { id: 3, content: "Картина 3", className: "slide-3", imageUrl: "https://digitalassets.tesla.com/tesla-contents/image/upload/f_auto,q_auto/Homepage-Card-Cybertruck-Desktop-US_PR_MX.jpg", h5first: "Utility Truck",  h1first: 'Cybertruck', linkto: 'Lease From $849/mo', button1: 'Order Now', button2: 'Learn More' },
+  { id: 4, content: "Картина 4", className: "slide-4", imageUrl: "https://digitalassets.tesla.com/tesla-contents/image/upload/f_auto,q_auto/Homepage-Card-Model-S-Desktop-US-v3.jpg", h5first: "Luxury Sedan", h1first: "Model S" , button1: 'Order Now', button2: 'Learn More' },
+  { id: 5, content: "Картина 5", className: "slide-5", imageUrl: "https://digitalassets.tesla.com/tesla-contents/image/upload/f_auto,q_auto/Homepage-Card-Model-X-Desktop-US_PR_MX.jpg", h5first: "Luxury SUV", h1first: "Model X", button1: 'Order Now', button2: 'Learn More' },
 ];
 
 export const calculateOffset = (

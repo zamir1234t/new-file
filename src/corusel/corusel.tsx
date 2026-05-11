@@ -46,8 +46,8 @@ function Corusel() {
     const slideWidth = slideElement.offsetWidth;
     const marginRight = parseFloat(getComputedStyle(slideElement).marginRight) || 0;
     const stepWidth = slideWidth + marginRight;
-    const containerCenter = containerWidth / 2;
-    const trackPadding = containerWidth * 0.05; 
+    const containerCenter = containerWidth / 2.04;
+    const trackPadding = containerWidth * 0.05
     const slideCenterPosition = (currentIndex * stepWidth) + (slideWidth / 2) + trackPadding;
     const translateX = containerCenter - slideCenterPosition;
 
@@ -135,6 +135,16 @@ function Corusel() {
         <button className="nav-button next-btn" style={{opacity: currentIndex === slides.length - 1 ? 0 : 1, pointerEvents: currentIndex === slides.length - 1 ? 'none' : 'auto'}} onClick={nextSlide}>
           &#10095;
         </button>
+      </div>
+
+      <div className="wraps-buttons">
+        {[0, 1, 2, 3, 4].map((index) => (
+          <button
+            key={index}
+            className={`wrap-button ${currentIndex === index ? 'active' : ''}`}
+            onClick={() => setCurrentIndex(index)}
+          />
+        ))}
       </div>
     </div>
   );

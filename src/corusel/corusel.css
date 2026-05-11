@@ -1,12 +1,10 @@
-/* corusel.css */
-
 .carousel-wrapper {
   position: relative;
   width: 100%;
   margin: 0 auto;
   padding: 50px 0 50px 20px;
-/* верх | право | низ | лево */
   box-sizing: border-box;
+  overflow: hidden;
 }
 
 .carousel-container {
@@ -85,6 +83,9 @@
   opacity: 0.8;
   margin: 0 0 10px;
   pointer-events: auto;
+  &::selection{
+    background: rgba(0, 166, 255, 0.424);
+  }
 }
 
 .slide-content h1 {
@@ -92,6 +93,9 @@
   font-weight: 700;
   margin: 0 0 10px;
   pointer-events: auto;
+  &::selection{
+    background: rgba(0, 166, 255, 0.424);
+  }
 }
 
 .slide-content a {
@@ -101,6 +105,9 @@
   display: inline-block;
   margin-bottom: 20px;
   pointer-events: auto;
+  &::selection{
+    background: rgba(0, 166, 255, 0.424);
+  }
 }
 
 .slide-content .buttons-flex {
@@ -149,23 +156,29 @@
 .prev-btn { left: 10px; }
 .next-btn { right: 10px; }
 
-/* Адаптив */
-@media (max-width: 768px) {
-  .carousel-wrapper {
-    padding: 20px 0;
-  }
-  
-  .carousel-slide {
-    width: 100%; 
-    margin-right: 0;
-    border-radius: 0;
-  }
-  
-  .slide-content {
-    padding: 20px;
-  }
-  
-  .slide-content h1 {
-    font-size: 1.8rem;
-  }
+
+.wraps-buttons{
+  position: absolute;
+  left: 45%;
+  bottom: 3rem ;
+  display: flex;
+  gap: 10px;
+}
+
+.wrap-button{
+   width: 10px;
+  height: 10px;
+  background: rgba(114, 108, 108, 0.5);
+  border: none;
+  cursor: pointer;
+}
+.wrap-button.active{
+  background: black;
+}
+.wraps-buttons button  {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
 }

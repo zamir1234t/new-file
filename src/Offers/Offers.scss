@@ -1,0 +1,45 @@
+.offeres-all-container {
+    
+  .Offers{
+    display: flex;
+    width: 550px;
+    height: 220px;
+    background: rgba(197, 189, 189, 0.25);
+    border-radius: 10px;
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+
+    .offer-box img{
+        width: 200px;
+        height: 100%;
+        border-radius: 10px;
+    }
+
+    .text-box{
+        margin: 30px 30px ;
+        h1{
+            font-size: 25px;
+        }
+    }
+}
+
+.Offers-2{
+    display: flex;
+    width: 550px;
+    height: 220px;
+  background: rgba(197, 189, 189, 0.25);
+    border-radius: 10px;
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+    
+    .offer-box-2 img{
+        width: 200px;
+        height: 100%;
+        border-radius: 10px;
+    }
+
+    .text-box-2{
+        margin: 30px 30px ;
+    }
+}
+
+
+}
