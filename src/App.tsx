@@ -1,7 +1,13 @@
 import { useEffect, useRef, useState, useCallback, } from 'react';
 import './App.css';
-import { CircleQuestionMark, Play, CirclePause,Globe, CircleUser  } from 'lucide-react';
-import {  Link, Outlet, useLocation } from 'react-router-dom';
+import { 
+  CircleQuestionMark, 
+  Globe,
+  CircleUser,
+// Play,
+// CirclePause,
+} from 'lucide-react';
+import { Link, Outlet, useLocation } from 'react-router-dom';
 import Corusel from './corusel/corusel';
 import Offers from './Offers/Offers';
 import Full from './full-driving/full';
@@ -12,7 +18,7 @@ function App() {
   const slidesRef = useRef<HTMLDivElement | null>(null);
   const slideCount = 2;
   const [idx, setIdx] = useState(0);
-  const [isPlaying, setIsPlaying] = useState(false);
+  // const [isPlaying, setIsPlaying] = useState(false);
   const [autoPlay, setAutoPlay] = useState(true);
   const location = useLocation();
 
@@ -34,13 +40,13 @@ function App() {
     if (autoPlay) {
       intervalId = setInterval(() => {
         nextSlide();
-      }, 15000); 
+      }, 15000);
     }
 
     return () => {
       if (intervalId) clearInterval(intervalId);
     };
-  }, [autoPlay, nextSlide]); 
+  }, [autoPlay, nextSlide]);
 
   useEffect(() => {
     const slidesEl = slidesRef.current;
@@ -57,31 +63,34 @@ function App() {
     // Запуск видео текущего слайда
     const curSlide = slides[idx];
     if (!curSlide) return;
-    const curV = curSlide.querySelector('video') as HTMLVideoElement | null;
-    if (curV) {
-      curV.play()
-        .then(() => setIsPlaying(true))
-        .catch(() => setIsPlaying(false));
-    } 
+    // const curV = curSlide.querySelector('video') as HTMLVideoElement | null;
+    // if (curV) {
+    //   curV.play()
+    //     .then(() => setIsPlaying(true))
+    //     .catch(() => setIsPlaying(false));
+    // }
   }, [idx]);
 
-  const stopCurrentVideo = () => {
+  const stopCurrentVideo = useCallback(() => {
     const slidesEl = slidesRef.current;
     if (!slidesEl) return;
     const slideElements = slidesEl.querySelectorAll('.slide');
     const curSlide = slideElements[idx];
     if (!curSlide) return;
-    const v = curSlide.querySelector('video') as HTMLVideoElement | undefined;
+    const v = curSlide.querySelector('video') as HTMLVideoElement | null;
     if (!v) return;
-    if (!v.paused) {
-      v.pause();
-      setIsPlaying(false);
-    } else {
-      v.play().then(() => setIsPlaying(true)).catch(() => {});
-    }
-  };
+    // if (!v.paused) {
+    //   v.pause();
+    //   setIsPlaying(false);
+    // } else {
+    //   v.play().then(() => setIsPlaying(true)).catch(() => { });
+    // }
+  }, [idx]);
+  useEffect(() => {
+    console.log(stopCurrentVideo);
+  }, [stopCurrentVideo]);
 
-  const replayIcon = isPlaying ? <Play /> : <CirclePause />;
+  // const replayIcon = isPlaying ? <Play /> : <CirclePause />;
 
 
 
@@ -102,7 +111,7 @@ function App() {
         <span><Globe /></span>
         <span><CircleUser /></span>
       </div>
-      <div 
+      <div
         className="carousel"
         onMouseEnter={() => setAutoPlay(false)}
         onMouseLeave={() => setAutoPlay(true)}
@@ -153,15 +162,16 @@ function App() {
           </div>
         </div>
 
-        <button
+        {/* <button
           className='stop'
-          style={{ opacity: idx === 0 ? 1 : 0,
-             pointerEvents: idx === 0 ? 'auto' : 'none'
+          style={{
+            opacity: idx === 0 ? 1 : 0,
+            pointerEvents: idx === 0 ? 'auto' : 'none'
           }}
           onClick={stopCurrentVideo}
         >
           {replayIcon}
-        </button>
+        </button> */}
 
         <button className="next" onClick={nextSlide}>›</button>
 
@@ -175,9 +185,9 @@ function App() {
           ))}
         </div>
       </div>
-       <Full />
-     <Corusel />
-     <Offers />
+      <Full />
+      <Corusel />
+      <Offers />
       <Outlet />
     </div>
   );

@@ -11,7 +11,7 @@ function Offers() {
             <h4>Explore limited-time offers on Tesla vehicles.</h4>
           </div>
           <div className="offer-box">
-            <img src="https://digitalassets.tesla.com/tesla-contents/image/upload/f_auto,q_auto/Homepage-Grid-Current-Offers.jpg" alt="react-media" />
+            <img src="https://digitalassets.tesla.com/tesla-contents/image/upload/f_auto,q_auto/Homepage-Grid-Current-Offers-All-Devices.png" alt="react-media" />
           </div>
         </div>
           <div className="Offers-2">
@@ -20,7 +20,7 @@ function Offers() {
             <h4>Explore limited-time offers on Tesla vehicles.</h4>
           </div>
           <div className="offer-box-2">
-            <img src="https://digitalassets.tesla.com/tesla-contents/image/upload/f_auto,q_auto/Homepage-Grid-Current-Offers.jpg" alt="react-media" />
+            <img src="https://digitalassets.tesla.com/tesla-contents/image/upload/f_auto,q_auto/Homepage-Grid-Inventory-All-Devices.jpg" alt="react-media" />
           </div>
         </div>
       </div>

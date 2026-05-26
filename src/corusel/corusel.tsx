@@ -3,10 +3,11 @@ import './corusel.css';
 import { slides } from '../function/fun';
 import { Link } from 'react-router-dom';
 
+
 function Corusel() {
   const [currentIndex, setCurrentIndex] = useState(0);
   const trackRef = useRef<HTMLDivElement>(null);
-  const containerRef = useRef<HTMLDivElement>(null);
+  const containerRef = useRef<HTMLDivElement >(null);
 
   const nextSlide = () => {
     if (currentIndex < slides.length - 1) {
@@ -141,8 +142,12 @@ function Corusel() {
         {[0, 1, 2, 3, 4].map((index) => (
           <button
             key={index}
-            className={`wrap-button ${currentIndex === index ? 'active' : ''}`}
-            onClick={() => setCurrentIndex(index)}
+            className={`wrap-button ${currentIndex === index ? 'active' : '' } `}
+            onClick={() => {
+              setCurrentIndex(index);
+              containerRef.current?.scrollIntoView({behavior: 'auto', block: 'nearest'});
+            }}
+            aria-label={`Go to slide ${index}`}
           />
         ))}
       </div>
