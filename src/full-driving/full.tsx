@@ -14,7 +14,7 @@ function Full() {
         localStorage.setItem('count', String(next));
         return next;
       });
-    }, 10);
+    }, );
     return () => clearInterval(timer);
   }, []);
 
@@ -23,18 +23,13 @@ function Full() {
   return (
     <div className="offeres-all-container-3 d-flex flex-column gap-4 py-5">
       <div className="Offers-3">
-        {/* Верхняя текстовая часть (заголовок + подзаголовок) */}
         <div className="text-box-top">
           <h1>Full Self-Driving (Supervised)</h1>
           <h6>Makes every drive easier. Subscribe for $99/mo.2</h6>
         </div>
-
-        {/* Видео */}
         <div className="offer-box-3">
           <video src="https://digitalassets.tesla.com/tesla-contents/video/upload/f_auto,q_auto/Homepage-FSD-Card-Desktop.mp4" />
         </div>
-
-        {/* Нижняя текстовая часть (числа, подписи, кнопки) */}
         <div className="text-box-bottom">
           <div className="containers-rows">
             <span>7x</span>

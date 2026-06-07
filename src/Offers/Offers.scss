@@ -1,5 +1,13 @@
+.Offers .text-box h1,
+.Offers .text-box h4,
+.Offers-2 .text-box-2 h1,
+.Offers-2 .text-box-2 h4 {
+  margin: 0;
+  padding: 0; 
+}
+
 .offeres-all-container {
-    
+    width: 100%;
   .Offers{
     display: flex;
     width: 550px;
@@ -15,7 +23,8 @@
     }
 
     .text-box{
-        margin: 30px 30px ;
+        margin: 0;
+        padding: 30px;
         h1{
             font-size: 25px;
             font-weight: 600;
@@ -23,6 +32,19 @@
         h4{
             display: inline;
             font-size: 18px;
+        }
+        button{
+            display: block;
+            width: 200px;
+            outline: none;
+            border: none;
+            line-height: 2;
+            border-radius: 10px;
+            background: #333;
+            color: white;
+            font-weight: 600;
+            transform: translate(0, 20px);
+            cursor: pointer;
         }
     }
 }
@@ -34,16 +56,24 @@
   background: rgba(197, 189, 189, 0.25);
     border-radius: 10px;
     font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
-    
+
     .offer-box-2 img{
         width: 200px;
         height: 100%;
         border-radius: 10px;
     }
-
     .text-box-2{
         margin: 30px 30px ;
+        h1{
+            font-size: 25px;
+            font-weight: 600;
+        }
+        h4{
+            display: inline;
+            font-size: 18px;
+        }
     }
+
 }
 
 
